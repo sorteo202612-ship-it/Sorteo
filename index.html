@@ -61,6 +61,47 @@ footer{text-align:center;padding:24px 16px 80px;opacity:.85}
 .music{max-width:calc(100vw - 24px)}
 .music .t{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [hidden]{display:none!important}
+.songs{max-height:300px;overflow:auto;margin-top:6px}
+.songs h3,.gt{font-family:Georgia,serif;color:var(--g1);margin:10px 0 4px;font-size:1.05rem}
+.songs a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:3px;font-size:.88rem;color:var(--g1);text-decoration:none}
+.songs a:hover{background:#e8f5e9}
+button.gb{width:auto;margin:6px 6px 0 0;padding:8px 14px}
+button.carol{width:auto;margin:4px 4px 0 0;padding:8px 12px;background:#fff;color:var(--g1);border:1px solid var(--line)}
+button.carol.on{background:var(--red);color:#fff}
+.gmenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.gmenu button{margin:0;padding:8px 6px;font-size:.88rem;background:#f1e7d0;color:var(--g1)}
+.gmenu button.on{background:var(--red);color:#fff}
+#gArea{margin-top:12px;min-height:200px}
+.ginfo{font-weight:700;margin:6px 0}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px}
+.mgrid .mcard{margin:0;padding:0;aspect-ratio:1;font-size:1.8rem;background:#fff;border:2px solid var(--line);color:var(--ink)}
+.mgrid .mcard.on{background:#e8f5e9;border-color:#2e7d32}
+.gcv{display:block;width:100%;max-width:320px;touch-action:none;border-radius:12px;border:3px solid var(--g1)}
+.gq{font-weight:600;font-size:1.05rem}
+.gopt{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);margin-top:8px}
+.gopt.ok{background:#c8e6c9}.gopt.bad{background:#ffcdd2}
+.gword{font-family:monospace;font-size:1.8rem;letter-spacing:4px;text-align:center;margin:10px 0;word-break:break-all}
+.gkb{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.gkb button{width:36px;margin:0;padding:6px 0;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.gkb button:disabled{opacity:.35}
+.tgrid{display:grid;grid-template-columns:repeat(3,80px);gap:6px}
+.tgrid button{margin:0;width:80px;height:80px;padding:0;font-size:2rem;background:#fff;border:2px solid var(--line);color:var(--ink)}
+.wheelw{position:relative;width:240px;margin:14px auto}
+.wheel{position:relative;width:240px;height:240px;border-radius:50%;border:4px solid var(--gold);transition:transform 3.5s cubic-bezier(.2,.8,.2,1)}
+.wheel span{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;font-size:1.5rem;text-align:center}
+.ptr{position:absolute;top:-14px;left:50%;margin-left:-10px;font-size:1.4rem;z-index:2}
+.bingo{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:380px}
+.bingo div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 2px;text-align:center;font-size:.68rem;min-height:58px;display:flex;flex-direction:column;justify-content:center}
+.bingo div b{font-size:1.4rem;font-weight:400}
+.bingo div.m{background:#c8e6c9;border-color:#2e7d32}
+.holes{display:grid;grid-template-columns:repeat(3,84px);gap:8px}
+.holes button{margin:0;width:84px;height:84px;padding:0;font-size:2.2rem;background:#fff;border:2px solid var(--line);color:var(--ink)}
+.rbar{background:#e8dcc4;border-radius:99px;height:26px;margin:6px 0;position:relative;overflow:hidden}
+.rbar i{position:absolute;left:0;top:0;bottom:0;background:var(--red);width:0;transition:width .15s}
+.rbar.cpu i{background:var(--g2)}
+.card-m{background:#fff3cd;border-radius:14px;padding:16px;text-align:center;font-size:1.2rem;margin:10px 0}
+.full{grid-column:1/-1}
+
 </style>
 </head>
 <body>
@@ -95,6 +136,13 @@ footer{text-align:center;padding:24px 16px 80px;opacity:.85}
       <h2>🎶 Radio Navideña</h2>
       <div class="vid"><div id="yt"></div></div>
       <p class="hint">Suena sola una vez que entras. Si no, toca ▶ en el video o abajo a la derecha.</p>
+    </div>
+    <div class="card gold" id="cancionero">
+      <h2>🎼 Cancionero navideño</h2>
+      <p class="hint">Toca un villancico y suena aquí mismo (versión de piano de juguete). Abajo, unas 100 canciones para buscar en YouTube.</p>
+      <div id="carols"></div>
+      <button class="sec" id="bAll">▶ Tocar todos seguidos</button>
+      <div class="songs" id="catalogo"></div>
     </div>
     <div class="card">
       <h2>👥 Participantes</h2>
@@ -173,6 +221,15 @@ footer{text-align:center;padding:24px 16px 80px;opacity:.85}
   </aside>
 </main>
 
+<section class="wrap" id="juegos" style="grid-template-columns:1fr;padding-top:0">
+  <div class="card gold full">
+    <h2>🎮 Sala de juegos navideños</h2>
+    <p class="hint">12 juegos para pasar el rato mientras llega el sorteo. ¡Elige uno!</p>
+    <div class="gmenu" id="gMenu"></div>
+    <div id="gArea"></div>
+  </div>
+</section>
+
 <footer>🎅 Feliz Navidad y próspero año nuevo 🦌<br>Guarda el secreto: ¡la magia está en la sorpresa! <a id="sec" href="./" aria-label="Organizador" style="color:inherit;text-decoration:none;opacity:.25;font-size:.8rem">⭐</a></footer>
 
 <div class="music"><span class="t">🎵 <span id="cancion">Radio Navideña</span></span><button id="bPlay">▶</button><button id="bNext">⏭</button></div>
@@ -242,13 +299,14 @@ var YT_VIDEOS = ["yXQViqx6GMY","E8gmARGvPlI","xMtuVP8Mj4o"];
         if (want) P.playVideo();
       },
       onStateChange: function(e){
-        if (e.data === 1){ fails = 0; try { label(P.getVideoData().title); } catch(x){} $("bPlay").textContent = "⏸"; }
+        if (e.data === 1){ fails = 0; if (window.stopCarol) window.stopCarol(); try { label(P.getVideoData().title); } catch(x){} $("bPlay").textContent = "⏸"; }
         else if (e.data === 2 || e.data === 5){ $("bPlay").textContent = "▶"; }
       },
       onError: function(){ if (++fails < 8) P.nextVideo(); else label("No se pudo reproducir"); }
     }});
   };
   var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+  window.radioPause = function(){ want = false; if (ready) try { P.pauseVideo(); } catch(x){} };
   function play(){ want = true; if (ready) P.playVideo(); }
   $("bPlay").onclick = function(){
     if (!ready){ want = true; return; }
@@ -439,11 +497,397 @@ function adminMode(){
   $("sub").textContent = "Panel del organizador";
   $("bCerrar").hidden = true; $("bReset").hidden = true;
   $("sec").hidden = true;
+  $("cancionero").hidden = true; $("juegos").hidden = true;
   $("enlace").textContent = "(escribe un nombre de sorteo arriba)";
   $("sl").oninput = function(){ $("enlace").textContent = location.origin + location.pathname + "?sorteo=" + norm($("sl").value); };
 }
 if (SLUG){ $("sl").value = SLUG; $("sl").disabled = true; document.querySelector('.tab[data-t="t3"]').hidden = true; } else adminMode();
 if (SLUG){ refresh(); setInterval(function(){ if (!document.hidden) refresh(); }, 20000); }
+
+/* ================= CANCIONERO NAVIDEÑO ================= */
+(function(){
+  var CAROLS = [
+    {t:"🔔 Jingle Bells", bpm:150, n:"E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2"},
+    {t:"🌙 Noche de Paz", bpm:96, n:"G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:3"},
+    {t:"🎁 We Wish You a Merry Christmas", bpm:150, n:"G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2"},
+    {t:"🦌 Rodolfo el reno", bpm:140, n:"G4:.75 A4:.25 G4:1 E4:1 C5:1 A4:1 G4:2 G4:.75 A4:.25 G4:.5 A4:.5 G4:1 C5:1 B4:2"}
+  ];
+  var AC = null, M = null, tm = null, cur = -1, all = false, btns = [];
+  function freq(n){
+    var m = /^([A-G])(#?)(\d)$/.exec(n);
+    var b = {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]] + (m[2] ? 1 : 0);
+    return 440 * Math.pow(2, (12 * (+m[3] + 1) + b - 69) / 12);
+  }
+  function ui(){ btns.forEach(function(b, i){ b.classList.toggle("on", i === cur); }); $("bAll").textContent = all ? "⏹ Detener" : "▶ Tocar todos seguidos"; }
+  function stop(){
+    clearTimeout(tm); tm = null;
+    if (M){ try { M.gain.value = 0; M.disconnect(); } catch(x){} M = null; }
+    cur = -1; ui();
+  }
+  window.stopCarol = function(){ all = false; stop(); };
+  function play(i){
+    stop();
+    if (window.radioPause) window.radioPause();
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    M = AC.createGain(); M.gain.value = 0.9; M.connect(AC.destination);
+    var song = CAROLS[i], beat = 60 / song.bpm, t = AC.currentTime + 0.15;
+    song.n.split(" ").forEach(function(tok){
+      var p = tok.split(":"), d = parseFloat(p[1]) * beat, f = freq(p[0]);
+      [[f, "triangle", 0.22], [f * 2, "sine", 0.07]].forEach(function(v){
+        var o = AC.createOscillator(), g = AC.createGain();
+        o.type = v[1]; o.frequency.value = v[0];
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(v[2], t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + d * 0.95);
+        o.connect(g); g.connect(M); o.start(t); o.stop(t + d);
+      });
+      t += d;
+    });
+    cur = i; ui();
+    tm = setTimeout(function(){
+      cur = -1;
+      if (all){ var nx = (i + 1) % CAROLS.length; play(nx); } else ui();
+    }, (t - AC.currentTime) * 1000 + 300);
+  }
+  CAROLS.forEach(function(c, i){
+    var b = document.createElement("button"); b.className = "carol"; b.textContent = c.t;
+    b.onclick = function(){ all = false; if (cur === i) stop(); else play(i); };
+    $("carols").appendChild(b); btns.push(b);
+  });
+  $("bAll").onclick = function(){ if (all){ all = false; stop(); } else { all = true; play(0); } };
+
+  var CAT = {
+    "🏆 Los más top del mundo": ["All I Want for Christmas Is You Mariah Carey","Last Christmas Wham!","Rockin' Around the Christmas Tree Brenda Lee","Jingle Bell Rock Bobby Helms","It's the Most Wonderful Time of the Year Andy Williams","White Christmas Bing Crosby","The Christmas Song Nat King Cole","Feliz Navidad José Feliciano","Santa Claus Is Comin' to Town Bruce Springsteen","Let It Snow Dean Martin","Santa Baby Eartha Kitt","Do They Know It's Christmas Band Aid","Fairytale of New York The Pogues","Wonderful Christmastime Paul McCartney","Merry Christmas Everyone Shakin' Stevens","Driving Home for Christmas Chris Rea","Underneath the Tree Kelly Clarkson","Mistletoe Justin Bieber","Santa Tell Me Ariana Grande","Blue Christmas Elvis Presley","It's Beginning to Look a Lot Like Christmas Michael Bublé","Have Yourself a Merry Little Christmas Judy Garland","A Holly Jolly Christmas Burl Ives","Sleigh Ride The Ronettes","Christmas (Baby Please Come Home) Darlene Love","Step Into Christmas Elton John","Happy Xmas (War Is Over) John Lennon","Christmas Lights Coldplay","Carol of the Bells Pentatonix","O Holy Night Celine Dion","Santa Claus llegó a la ciudad Luis Miguel","Ven a mi casa esta Navidad Luis Aguilé"],
+    "🇪🇸 En español": ["Feliz Navidad José Feliciano","Campana sobre campana","Los peces en el río","El burrito sabanero","Noche de paz","Blanca Navidad","Ven a mi casa esta Navidad Luis Aguilé","Santa Claus llegó a la ciudad Luis Miguel","Arre borriquito","Ande ande ande la marimorena","Dime niño de quién eres","Fum fum fum","Pastores venid","El tamborilero","Ya vienen los Reyes Magos","Hacia Belén va una burra","Navidad sin ti","Mi burrito sabanero","Con los pastores","Vamos pastores vamos","Alegría alegría villancico","Navidad navidad dulce navidad","Cascabel villancico","Villancicos ecuatorianos","Villancicos andinos"],
+    "🌎 En inglés": ["All I Want for Christmas Is You Mariah Carey","Last Christmas Wham","Rockin Around the Christmas Tree Brenda Lee","Jingle Bell Rock","It's Beginning to Look a Lot Like Christmas","White Christmas Bing Crosby","Let It Snow","Santa Claus Is Comin to Town","Rudolph the Red-Nosed Reindeer","Frosty the Snowman","A Holly Jolly Christmas Burl Ives","Winter Wonderland","Sleigh Ride","The Christmas Song Nat King Cole","Have Yourself a Merry Little Christmas","Santa Baby","Underneath the Tree Kelly Clarkson","Mistletoe Justin Bieber","Wonderful Christmastime Paul McCartney","Do They Know It's Christmas","Fairytale of New York","Little Drummer Boy","Feliz Navidad Merry Christmas niños","Santa Tell Me Ariana Grande","Christmas Lights Coldplay"],
+    "🎻 Clásicos y suaves": ["Carol of the Bells","O Holy Night","Silent Night","Joy to the World","Deck the Halls","O Come All Ye Faithful","Hark the Herald Angels Sing","Away in a Manger","O Little Town of Bethlehem","The First Noel","Ave Maria Navidad","Villancicos instrumentales piano","Música navideña instrumental","Jazz navideño","Navidad lofi para relajar","Cascanueces Tchaikovsky Navidad","Canciones de Navidad para niños","Villancicos infantiles karaoke"]
+  };
+  Object.keys(CAT).forEach(function(k){
+    var h = document.createElement("h3"); h.textContent = k; $("catalogo").appendChild(h);
+    CAT[k].forEach(function(t){
+      var a = document.createElement("a");
+      a.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(t + (k.indexOf("top") > -1 ? "" : k.indexOf("inglés") > -1 || k.indexOf("Clásicos") > -1 ? " Christmas" : " Navidad"));
+      a.target = "_blank"; a.rel = "noopener"; a.textContent = "🎵 " + t;
+      $("catalogo").appendChild(a);
+    });
+  });
+})();
+
+/* ================= SALA DE JUEGOS ================= */
+(function(){
+  var area = $("gArea"), timers = [], cleanup = null;
+  function T(fn, ms){ var id = setInterval(fn, ms); timers.push(["i", id]); return id; }
+  function TO(fn, ms){ var id = setTimeout(fn, ms); timers.push(["t", id]); return id; }
+  function clearAll(){
+    timers.forEach(function(x){ if (x[0] === "i") clearInterval(x[1]); else clearTimeout(x[1]); });
+    timers = []; if (cleanup){ cleanup(); cleanup = null; }
+  }
+  function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+  function head(t, d){ area.innerHTML = ""; area.appendChild(el("h3", "gt", t)); if (d) area.appendChild(el("p", "hint", d)); }
+  function btn(txt, fn, cls){ var b = el("button", "gb" + (cls ? " " + cls : ""), txt); b.onclick = fn; return b; }
+  function strip(s){ return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase(); }
+
+  var WORDS = [["NAVIDAD","La fiesta del 25 de diciembre"],["VILLANCICO","Canción típica de estas fechas"],["PESEBRE","Escena del nacimiento"],["REGALO","Lo que se envuelve y se abre"],["RENO","Tira del trineo"],["TURRON","Dulce típico, con almendras"],["CAMPANA","Hace din, don"],["GUIRNALDA","Adorno largo que se cuelga"],["ESTRELLA","Va en la punta del árbol"],["NOCHEBUENA","La noche del 24"],["BUNUELO","Fritura dulce navideña"],["MUERDAGO","Planta bajo la que se dan besos"],["CHIMENEA","Por donde baja Papá Noel"],["TRINEO","Vehículo sobre la nieve"],["DUENDE","Ayudante de Papá Noel"],["SORPRESA","Lo que esconde el amigo secreto"],["BASTON","Dulce rayado rojo y blanco"],["NIEVE","Cae blanca del cielo"],["AGUINALDO","Regalo o pago de Navidad"],["PANETTONE","Pan dulce italiano"]];
+
+  /* 1. Memoria */
+  function memoria(){
+    head("🃏 Memoria navideña", "Encuentra las 8 parejas con los menos intentos posibles.");
+    var info = el("p", "ginfo", "Intentos: 0"), grid = el("div", "mgrid");
+    area.appendChild(info); area.appendChild(grid);
+    var em = ["🎅","🦌","🎄","⛄","🎁","🔔","⭐","🍪"], open = [], tries = 0, found = 0, lock = false;
+    shuffle(em.concat(em)).forEach(function(e){
+      var c = el("button", "mcard", "❓");
+      c.onclick = function(){
+        if (lock || c.classList.contains("on")) return;
+        c.textContent = e; c.classList.add("on"); open.push(c);
+        if (open.length === 2){
+          tries++; info.textContent = "Intentos: " + tries;
+          if (open[0].textContent === open[1].textContent){
+            open = []; found++;
+            if (found === 8) info.textContent = "🎉 ¡Ganaste en " + tries + " intentos!";
+          } else {
+            lock = true;
+            TO(function(){ open.forEach(function(x){ x.textContent = "❓"; x.classList.remove("on"); }); open = []; lock = false; }, 800);
+          }
+        }
+      };
+      grid.appendChild(c);
+    });
+    area.appendChild(btn("Reiniciar", function(){ clearAll(); memoria(); }, "sec"));
+  }
+
+  /* 2. Atrapa regalos */
+  function atrapa(){
+    head("🎁 Atrapa los regalos", "Mueve el trineo con el dedo o el mouse. 🎁 suma, 🪨 carbón resta. ¡30 segundos!");
+    var info = el("p", "ginfo", "Puntos: 0 · Tiempo: 30"), cv = el("canvas", "gcv");
+    cv.width = 320; cv.height = 380; area.appendChild(info); area.appendChild(cv);
+    var g = cv.getContext("2d"), px = 160, items = [], score = 0, left = 30, running = false, raf = 0;
+    function mv(e){ var r = cv.getBoundingClientRect(); px = Math.max(20, Math.min(300, (e.clientX - r.left) * 320 / r.width)); }
+    cv.addEventListener("pointermove", mv); cv.addEventListener("pointerdown", mv);
+    function upd(){ info.textContent = "Puntos: " + score + " · Tiempo: " + left; }
+    function loop(){
+      g.fillStyle = "#0b3d2e"; g.fillRect(0, 0, 320, 380);
+      g.font = "28px serif"; g.textAlign = "center";
+      items.forEach(function(it){ it.y += it.v; g.fillText(it.c ? "🪨" : "🎁", it.x, it.y); });
+      g.fillText("🛷", px, 362);
+      items = items.filter(function(it){
+        if (it.y > 330 && it.y < 372 && Math.abs(it.x - px) < 30){ score = Math.max(0, score + (it.c ? -1 : 1)); upd(); return false; }
+        return it.y < 400;
+      });
+      if (running) raf = requestAnimationFrame(loop);
+    }
+    cleanup = function(){ cancelAnimationFrame(raf); running = false; };
+    loop();
+    var startB = btn("▶ Jugar", function(){
+      startB.disabled = true; score = 0; left = 30; items = []; running = true; upd(); raf = requestAnimationFrame(loop);
+      T(function(){ if (running) items.push({x: 20 + Math.random() * 280, y: -20, v: 2 + Math.random() * 2.5, c: Math.random() < 0.25}); }, 550);
+      T(function(){
+        if (!running) return;
+        left--; upd();
+        if (left <= 0){ running = false; info.textContent = "🏁 ¡Fin! Atrapaste " + score + " puntos"; startB.disabled = false; startB.textContent = "↻ Jugar otra vez"; }
+      }, 1000);
+    });
+    area.appendChild(startB);
+  }
+
+  /* 3. Trivia */
+  var QS = [
+    {q:"¿Cuántos renos tiene Papá Noel en el poema clásico, sin contar a Rodolfo?", o:["8","6","9","12"]},
+    {q:"¿De qué color es el traje tradicional de Papá Noel?", o:["Rojo","Verde","Azul","Dorado"]},
+    {q:"¿Qué reno tiene la nariz roja y brillante?", o:["Rodolfo","Cometa","Cupido","Trueno"]},
+    {q:"¿Qué personaje verde intenta robarse la Navidad?", o:["El Grinch","Shrek","Yoda","Hulk"]},
+    {q:"¿Qué fecha es la Nochebuena?", o:["24 de diciembre","25 de diciembre","31 de diciembre","6 de enero"]},
+    {q:"¿Cuántos son los Reyes Magos?", o:["3","2","4","5"]},
+    {q:"¿Cuál es uno de los Reyes Magos?", o:["Baltasar","Rodolfo","Nicolás","Gabriel"]},
+    {q:"¿Qué pan dulce italiano es típico de la Navidad?", o:["Panettone","Baguette","Ciabatta","Croissant"]},
+    {q:"¿Qué se suele poner en la punta del árbol de Navidad?", o:["Una estrella","Una manzana","Un zapato","Una piña de pan"]},
+    {q:"¿Cómo se llama el muñeco de nieve que cobra vida con un sombrero mágico?", o:["Frosty","Olaf","Bob","Casper"]},
+    {q:"¿Cómo se llama el niño de la película «Mi pobre angelito»?", o:["Kevin","Harry","Peter","Tom"]},
+    {q:"¿Dónde se dice que vive Papá Noel?", o:["En el Polo Norte","En el Polo Sur","En el desierto","En una isla tropical"]},
+    {q:"¿Qué animales acompañan al niño en el pesebre, según la tradición?", o:["Un buey y un burro","Un león y un tigre","Un perro y un gato","Un oso y un lobo"]},
+    {q:"¿Qué planta de hojas rojas se conoce como «flor de Nochebuena»?", o:["Poinsettia","Rosa","Girasol","Orquídea"]}
+  ];
+  function trivia(){
+    var qs = shuffle(QS).slice(0, 8), i = 0, pts = 0;
+    function show(){
+      if (i >= qs.length){
+        head("🧠 Trivia navideña", "Resultado final");
+        area.appendChild(el("div", "card-m", "🎉 Acertaste " + pts + " de " + qs.length + (pts >= 7 ? " · ¡Eres un elfo experto!" : pts >= 4 ? " · ¡Muy bien!" : " · ¡A practicar más villancicos!")));
+        area.appendChild(btn("Jugar otra vez", function(){ clearAll(); trivia(); })); return;
+      }
+      var q = qs[i];
+      head("🧠 Trivia navideña", "Pregunta " + (i + 1) + " de " + qs.length + " · Puntos: " + pts);
+      area.appendChild(el("p", "gq", q.q));
+      var done = false, nextB;
+      shuffle(q.o).forEach(function(o){
+        var b = el("button", "gopt", o);
+        b.onclick = function(){
+          if (done) return; done = true;
+          var ok = o === q.o[0]; if (ok) pts++;
+          b.classList.add(ok ? "ok" : "bad");
+          if (!ok) Array.prototype.forEach.call(area.querySelectorAll(".gopt"), function(x){ if (x.textContent === q.o[0]) x.classList.add("ok"); });
+          nextB = btn(i + 1 < qs.length ? "Siguiente ➜" : "Ver resultado", function(){ i++; show(); });
+          area.appendChild(nextB);
+        };
+        area.appendChild(b);
+      });
+    }
+    show();
+  }
+
+  /* 4. Ahorcado */
+  function ahorcado(){
+    head("🔤 Ahorcado navideño", "Adivina la palabra antes de perder los 6 corazones.");
+    var w = pick(WORDS), word = w[0], hit = {}, miss = 0, over = false;
+    var info = el("p", "ginfo"), disp = el("div", "gword"), kb = el("div", "gkb");
+    area.appendChild(el("p", "tip", "💡 Pista: " + w[1])); area.appendChild(disp); area.appendChild(info); area.appendChild(kb);
+    function render(){
+      var ok = word.split("").every(function(c){ return hit[c]; });
+      disp.textContent = word.split("").map(function(c){ return hit[c] || over ? c : "_"; }).join(" ");
+      if (ok){ over = true; info.textContent = "🎉 ¡Ganaste!"; }
+      else if (miss >= 6){ over = true; disp.textContent = word.split("").join(" "); info.textContent = "😢 Se acabaron los corazones. La palabra era " + word; }
+      else info.textContent = new Array(6 - miss + 1).join("❤️") + new Array(miss + 1).join("🖤");
+      if (over) Array.prototype.forEach.call(kb.children, function(b){ b.disabled = true; });
+    }
+    "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("").forEach(function(L){
+      var b = el("button", "", L);
+      b.onclick = function(){ b.disabled = true; if (word.indexOf(L) > -1) hit[L] = true; else miss++; render(); };
+      kb.appendChild(b);
+    });
+    render();
+    area.appendChild(btn("Otra palabra", function(){ ahorcado(); }, "sec"));
+  }
+
+  /* 5. Palabras revueltas */
+  function revueltas(){
+    head("🔀 Palabras revueltas", "Ordena las letras y escribe la palabra navideña.");
+    var w = pick(WORDS), word = w[0], sc;
+    do { sc = shuffle(word.split("")).join(""); } while (sc === word);
+    area.appendChild(el("div", "gword", sc.split("").join(" ")));
+    area.appendChild(el("p", "tip", "💡 Pista: " + w[1]));
+    var inp = el("input"); inp.type = "text"; inp.placeholder = "Tu respuesta"; inp.autocomplete = "off"; area.appendChild(inp);
+    var msg = el("p", "ginfo"); area.appendChild(msg);
+    function chk(){ if (strip(inp.value.trim()) === word){ msg.textContent = "🎉 ¡Correcto!"; } else { msg.textContent = "❌ Intenta de nuevo"; } }
+    inp.onkeydown = function(e){ if (e.key === "Enter") chk(); };
+    area.appendChild(btn("Comprobar", chk)); area.appendChild(btn("Otra palabra", revueltas, "sec"));
+  }
+
+  /* 6. Tres en raya */
+  function tres(){
+    head("⭕ Tres en raya: Papá Noel vs Reno", "Tú eres 🎅 y empiezas. Tres iguales en línea ganan.");
+    var b = ["","","","","","","","",""], over = false, info = el("p", "ginfo", "Tu turno 🎅"), grid = el("div", "tgrid"), cells = [];
+    var L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    function win(d){ for (var i = 0; i < L.length; i++){ var l = L[i]; if (d[l[0]] && d[l[0]] === d[l[1]] && d[l[0]] === d[l[2]]) return d[l[0]]; } return d.indexOf("") < 0 ? "T" : null; }
+    function mm(d, cpu){
+      var w = win(d); if (w === "🦌") return 1; if (w === "🎅") return -1; if (w === "T") return 0;
+      var best = cpu ? -2 : 2;
+      for (var i = 0; i < 9; i++) if (!d[i]){ d[i] = cpu ? "🦌" : "🎅"; var v = mm(d, !cpu); d[i] = ""; best = cpu ? Math.max(best, v) : Math.min(best, v); }
+      return best;
+    }
+    function draw(){ cells.forEach(function(c, i){ c.textContent = b[i]; }); }
+    function end(){ var w = win(b); if (!w) return false; over = true; info.textContent = w === "T" ? "🤝 ¡Empate!" : w === "🎅" ? "🎉 ¡Ganaste!" : "🦌 ¡Ganó el reno!"; return true; }
+    function cpu(){
+      var free = [], i; for (i = 0; i < 9; i++) if (!b[i]) free.push(i);
+      var mv = free[0];
+      if (Math.random() < 0.3) mv = pick(free);
+      else { var bs = -2; free.forEach(function(k){ b[k] = "🦌"; var v = mm(b, false); b[k] = ""; if (v > bs){ bs = v; mv = k; } }); }
+      b[mv] = "🦌"; draw(); if (!end()) info.textContent = "Tu turno 🎅";
+    }
+    for (var i = 0; i < 9; i++) (function(i){
+      var c = el("button", "", ""); c.onclick = function(){ if (over || b[i]) return; b[i] = "🎅"; draw(); if (!end()){ info.textContent = "Piensa el reno… 🦌"; TO(cpu, 450); } };
+      cells.push(c); grid.appendChild(c);
+    })(i);
+    area.appendChild(info); area.appendChild(grid); area.appendChild(btn("Reiniciar", function(){ clearAll(); tres(); }, "sec"));
+  }
+
+  /* 7. Golpea al duende */
+  function duende(){
+    head("🧝 Atrapa al duende", "Toca al duende cada vez que aparezca. ¡30 segundos!");
+    var info = el("p", "ginfo", "Puntos: 0 · Tiempo: 30"), grid = el("div", "holes"), cells = [], score = 0, left = 30, pos = -1, on = false;
+    for (var i = 0; i < 9; i++) (function(i){
+      var c = el("button", "", "🕳️");
+      c.onclick = function(){ if (on && i === pos){ score++; pos = -1; c.textContent = "💥"; info.textContent = "Puntos: " + score + " · Tiempo: " + left; } };
+      cells.push(c); grid.appendChild(c);
+    })(i);
+    area.appendChild(info); area.appendChild(grid);
+    var sb = btn("▶ Jugar", function(){
+      sb.disabled = true; on = true; score = 0; left = 30;
+      T(function(){ if (pos > -1) cells[pos].textContent = "🕳️"; cells.forEach(function(c){ if (c.textContent === "💥") c.textContent = "🕳️"; }); pos = Math.floor(Math.random() * 9); cells[pos].textContent = "🧝"; }, 750);
+      T(function(){
+        left--; info.textContent = "Puntos: " + score + " · Tiempo: " + left;
+        if (left <= 0){ clearAll(); on = false; cells.forEach(function(c){ c.textContent = "🕳️"; }); info.textContent = "🏁 ¡Fin! Atrapaste " + score + " duendes"; sb.disabled = false; sb.textContent = "↻ Jugar otra vez"; }
+      }, 1000);
+    });
+    area.appendChild(sb);
+  }
+
+  /* 8. Ruleta de retos */
+  var RETOS = [["🎤","Canta un villancico (aunque sea el estribillo)"],["🦌","Imita a un reno durante 10 segundos"],["🎅","Di «¡Jo, jo, jo!» con tu mejor voz de Papá Noel"],["💃","Baila 20 segundos sin parar"],["😂","Cuenta un chiste navideño"],["🎁","Cuenta cuál fue el mejor regalo que recibiste"],["🗣️","Di «Feliz Navidad» en 3 idiomas"],["🤗","Dale un abrazo a la persona de tu derecha"]];
+  function ruleta(){
+    head("🎡 Ruleta de retos", "Gira la ruleta y cumple el reto que te toque.");
+    var cols = [], i;
+    for (i = 0; i < 8; i++) cols.push((i % 2 ? "#14532d " : "#c62828 ") + (i * 45) + "deg " + ((i + 1) * 45) + "deg");
+    var ww = el("div", "wheelw"), wh = el("div", "wheel"); wh.style.background = "conic-gradient(" + cols.join(",") + ")";
+    RETOS.forEach(function(r, i){ var s = el("span", "", r[0]); s.style.transform = "rotate(" + (i * 45 + 22.5) + "deg) translateY(-85px)"; wh.appendChild(s); });
+    ww.appendChild(el("div", "ptr", "🔻")); ww.appendChild(wh); area.appendChild(ww);
+    var res = el("div", "card-m", "¿Qué te tocará? 🎲"); area.appendChild(res);
+    var rot = 0, spin = false;
+    var sb = btn("🎡 ¡Girar!", function(){
+      if (spin) return; spin = true; sb.disabled = true;
+      rot += 1440 + Math.floor(Math.random() * 360); wh.style.transform = "rotate(" + rot + "deg)";
+      res.textContent = "Girando…";
+      TO(function(){
+        var idx = Math.floor(((360 - (rot % 360)) % 360) / 45);
+        res.textContent = RETOS[idx][0] + " " + RETOS[idx][1];
+        spin = false; sb.disabled = false;
+      }, 3600);
+    });
+    area.appendChild(sb);
+  }
+
+  /* 9. Bingo */
+  var BING = [["🎅","Papá Noel"],["🦌","Reno"],["🎄","Árbol"],["⛄","Muñeco"],["🎁","Regalo"],["🔔","Campana"],["⭐","Estrella"],["🍪","Galleta"],["🧦","Media"],["🕯️","Vela"],["🛷","Trineo"],["🧝","Duende"],["🍬","Bastón"],["🎶","Villancico"],["❄️","Nieve"],["🥛","Leche"],["🍗","Pavo"],["🥂","Brindis"],["💡","Luces"],["🏠","Casa"],["📜","Carta"],["🤶","Mamá Noel"],["🧣","Bufanda"],["🎀","Lazo"],["👼","Ángel"],["🐑","Oveja"],["🪵","Leña"],["🍎","Manzana"]];
+  function bingo(){
+    head("🎱 Bingo navideño", "Toca «Sacar ficha». Si sale un dibujo de tu cartón, se marca solo. ¡Completa una línea!");
+    var card = shuffle(BING).slice(0, 24); card.splice(12, 0, ["🌟","LIBRE"]);
+    var grid = el("div", "bingo"), cells = [], drawn = {}, pool = shuffle(BING), n = 0, won = false;
+    card.forEach(function(c, i){ var d = el("div", i === 12 ? "m" : ""); d.appendChild(el("b", "", c[0])); d.appendChild(document.createTextNode(c[1])); cells.push(d); grid.appendChild(d); });
+    var info = el("p", "ginfo", "Aún no ha salido nada"); area.appendChild(info); area.appendChild(grid);
+    var L = []; var r, c;
+    for (r = 0; r < 5; r++){ L.push([0,1,2,3,4].map(function(k){ return r * 5 + k; })); L.push([0,1,2,3,4].map(function(k){ return k * 5 + r; })); }
+    L.push([0,6,12,18,24]); L.push([4,8,12,16,20]);
+    var sb = btn("🎲 Sacar ficha", function(){
+      if (won || n >= pool.length) return;
+      var f = pool[n++]; info.textContent = "Salió: " + f[0] + " " + f[1] + "  (" + n + "/" + pool.length + ")";
+      card.forEach(function(cc, i){ if (cc[1] === f[1]) cells[i].classList.add("m"); });
+      if (L.some(function(l){ return l.every(function(i){ return cells[i].classList.contains("m"); }); })){ won = true; info.textContent = "🎉 ¡BINGO! Línea completa en " + n + " fichas."; sb.disabled = true; }
+    });
+    area.appendChild(sb); area.appendChild(btn("Nuevo cartón", bingo, "sec"));
+  }
+
+  /* 10. Adivina el número */
+  function adivina(){
+    head("🔢 ¿En qué número piensa Papá Noel?", "Adivina un número del 1 al 50.");
+    var n = 1 + Math.floor(Math.random() * 50), tries = 0, done = false;
+    var inp = el("input"); inp.type = "number"; inp.min = 1; inp.max = 50; inp.placeholder = "Tu número"; area.appendChild(inp);
+    var msg = el("p", "ginfo"); area.appendChild(msg);
+    function go(){
+      if (done) return; var v = parseInt(inp.value, 10); if (!v || v < 1 || v > 50){ msg.textContent = "Escribe un número del 1 al 50."; return; }
+      tries++;
+      if (v === n){ done = true; msg.textContent = "🎉 ¡Adivinaste en " + tries + " intentos!"; }
+      else msg.textContent = (v < n ? "⬆️ Más alto" : "⬇️ Más bajo") + " · intentos: " + tries;
+      inp.value = ""; inp.focus();
+    }
+    inp.onkeydown = function(e){ if (e.key === "Enter") go(); };
+    area.appendChild(btn("Probar", go)); area.appendChild(btn("Nuevo número", adivina, "sec"));
+  }
+
+  /* 11. Mímica y charadas */
+  var MIM = ["Papá Noel atorado en la chimenea","Un reno con la nariz roja","Envolver un regalo","Decorar el árbol","Un muñeco de nieve derritiéndose","Cantar villancicos en la calle","Abrir un regalo que no te gusta","El Grinch robando la Navidad","Un duende fabricando juguetes","Hornear galletas","Patinar sobre hielo","Un ángel en la punta del árbol","Cenar pavo en Nochebuena","Esperar a Papá Noel despierto","Pelear con las luces enredadas","Tocar las campanas","Un pastorcito llevando ovejas","Los Reyes Magos siguiendo la estrella","Hacer una guerra de bolas de nieve","Brindar a la medianoche"];
+  function mimica(){
+    head("🎭 Mímica navideña", "Actúa la tarjeta sin hablar y que los demás adivinen. ¡Tienes 60 segundos!");
+    var card = el("div", "card-m", "Toca «Nueva tarjeta»"), tm = el("p", "ginfo", "⏱ 60"); area.appendChild(card); area.appendChild(tm);
+    var sb = btn("🃏 Nueva tarjeta", function(){
+      clearAll(); card.textContent = pick(MIM); var s = 60; tm.textContent = "⏱ 60";
+      T(function(){ s--; tm.textContent = "⏱ " + s; if (s <= 0){ clearAll(); tm.textContent = "⏰ ¡Se acabó el tiempo!"; } }, 1000);
+    });
+    area.appendChild(sb);
+  }
+
+  /* 12. Carrera de renos */
+  function carrera(){
+    head("🏁 Carrera de renos", "Toca el botón lo más rápido que puedas. ¡Llega a 30 antes que el reno rival!");
+    var you = 0, cpu = 0, GOAL = 30, run = false, over = false;
+    var b1 = el("div", "rbar"), i1 = el("i"); b1.appendChild(i1);
+    var b2 = el("div", "rbar cpu"), i2 = el("i"); b2.appendChild(i2);
+    var info = el("p", "ginfo", "Toca para empezar");
+    area.appendChild(el("p", "hint", "🦌 Tú")); area.appendChild(b1); area.appendChild(el("p", "hint", "🦌 Rival")); area.appendChild(b2); area.appendChild(info);
+    var tapB = btn("🦌 ¡TOCA, TOCA, TOCA!", function(){
+      if (over) return;
+      if (!run){
+        run = true; info.textContent = "¡Ya!";
+        T(function(){ if (over) return; if (Math.random() < 0.6) cpu++; i2.style.width = Math.min(100, cpu / GOAL * 100) + "%"; if (cpu >= GOAL) fin("🦌 Ganó el rival. ¡Revancha!"); }, 200);
+      }
+      you++; i1.style.width = Math.min(100, you / GOAL * 100) + "%"; if (you >= GOAL) fin("🎉 ¡Ganaste la carrera!");
+    });
+    tapB.style.width = "100%"; tapB.style.padding = "18px";
+    function fin(m){ over = true; clearAll(); info.textContent = m; tapB.disabled = true; }
+    area.appendChild(tapB); area.appendChild(btn("Reiniciar", function(){ clearAll(); carrera(); }, "sec"));
+  }
+
+  var GAMES = [["🃏","Memoria",memoria],["🎁","Atrapa regalos",atrapa],["🧠","Trivia",trivia],["🔤","Ahorcado",ahorcado],["🔀","Revueltas",revueltas],["⭕","Tres en raya",tres],["🧝","Atrapa al duende",duende],["🎡","Ruleta de retos",ruleta],["🎱","Bingo",bingo],["🔢","Adivina el número",adivina],["🎭","Mímica",mimica],["🏁","Carrera de renos",carrera]];
+  var mb = [];
+  GAMES.forEach(function(g, i){
+    var b = el("button", "", g[0] + " " + g[1]);
+    b.onclick = function(){ clearAll(); mb.forEach(function(x, j){ x.classList.toggle("on", j === i); }); g[2](); };
+    mb.push(b); $("gMenu").appendChild(b);
+  });
+  mb[0].classList.add("on"); memoria();
+})();
+
 </script>
 </body>
 </html>
