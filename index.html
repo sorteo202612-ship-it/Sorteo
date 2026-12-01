@@ -409,11 +409,13 @@ function loadLista(){
             b.disabled = !!s.sorteado;
             b.onclick = function(){
               if (!confirm("¿Eliminar a «" + n + "» de «" + x.slug + "»? Se borrarán su PIN, gustos y fotos.")) return;
-              run(b, "mOrg", function(){
-                return rpc("sorteo_eliminar_participante", {p_s: x.slug, p_clave: $("ck").value, p_nombre: n}).then(function(){
-                  msg("mOrg", "«" + n + "» eliminado.", true);
-                  return drawPart();
-                });
+              b.disabled = true;
+              rpc("sorteo_eliminar_participante", {p_s: x.slug, p_clave: $("ck").value, p_nombre: n}).then(function(){
+                msg("mOrg", "«" + n + "» eliminado.", true);
+                return drawPart();
+              }).catch(function(e){
+                b.disabled = false;
+                alert("No se pudo eliminar a «" + n + "»:\n" + e.message);
               });
             };
             r.appendChild(b); pbox.appendChild(r);
