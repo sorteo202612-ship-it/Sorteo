@@ -458,6 +458,15 @@ function loadLista(){
         if (pbox.innerHTML){ pbox.innerHTML = ""; return; }
         run(b, "mOrg", drawPart);
       });
+      if (x.sorteado) mk("🔀 Volver a sortear", function(b){
+        if (!confirm("Se volverá a sortear «" + x.slug + "».\n\nTODOS los participantes tendrán un amigo secreto NUEVO, y quien ya vio el suyo ya no será válido.\n\n¿Seguro?")) return;
+        run(b, "mOrg", function(){
+          return rpc("sorteo_resortear", {p_s: x.slug, p_clave: $("ck").value}).then(function(){
+            msg("mOrg", "Sorteo repetido en «" + x.slug + "». Avisa a todos que revisen su nuevo amigo secreto.", true);
+            return loadLista();
+          });
+        });
+      });
       mk("♻️ Reiniciar", function(b){
         if (!confirm("Esto borra a todos los inscritos y el sorteo de «" + x.slug + "». ¿Seguro?")) return;
         run(b, "mOrg", function(){
