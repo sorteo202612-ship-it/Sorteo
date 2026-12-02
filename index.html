@@ -404,6 +404,22 @@ function loadLista(){
             var r = document.createElement("div");
             r.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eadfc9";
             var t = document.createElement("span"); t.textContent = n; r.appendChild(t);
+            var kb = document.createElement("button"); kb.className = "sec"; kb.textContent = "🔑 PIN";
+            kb.style.cssText = "width:auto;margin:0;padding:4px 10px;font-size:.8rem";
+            kb.onclick = function(){
+              var np = prompt("Nuevo PIN para «" + n + "» (4 a 6 números):");
+              if (np === null) return;
+              np = np.trim();
+              if (!/^[0-9]{4,6}$/.test(np)){ alert("El PIN debe tener de 4 a 6 números."); return; }
+              kb.disabled = true;
+              rpc("sorteo_cambiar_pin", {p_s: x.slug, p_clave: $("ck").value, p_nombre: n, p_pin: np}).then(function(){
+                kb.disabled = false;
+                alert("Listo. El nuevo PIN de «" + n + "» es: " + np + "\nDíselo a la persona para que entre en “Mi amigo”.");
+              }).catch(function(e){
+                kb.disabled = false;
+                alert("No se pudo cambiar el PIN:\n" + e.message);
+              });
+            };
             var b = document.createElement("button"); b.className = "sec"; b.textContent = "❌ Eliminar";
             b.style.cssText = "width:auto;margin:0;padding:4px 10px;font-size:.8rem;color:#c62828";
             b.disabled = !!s.sorteado;
@@ -418,7 +434,8 @@ function loadLista(){
                 alert("No se pudo eliminar a «" + n + "»:\n" + e.message);
               });
             };
-            r.appendChild(b); pbox.appendChild(r);
+            var acc = document.createElement("span"); acc.style.cssText = "display:flex;gap:6px";
+            acc.appendChild(kb); acc.appendChild(b); r.appendChild(acc); pbox.appendChild(r);
           });
         });
       }
